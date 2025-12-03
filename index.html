@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Truthful CV Tailor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050816;
+      --card: #0b1120;
+      --card-soft: #020617;
+      --border: #1f2937;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.08);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+      color: var(--text);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px 20px 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #020617, #020617) padding-box,
+        linear-gradient(135deg, rgba(99, 102, 241, 0.6), rgba(56, 189, 248, 0.4))
+          border-box;
+      border: 1px solid transparent;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+    }
+    .badge-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 10px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.3),
+        0 0 0 8px rgba(99, 102, 241, 0.08);
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 620px;
+    }
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .pill strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.8),
+        0 0 0 1px rgba(15, 23, 42, 0.6) inset;
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 6px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+      margin-right: 4px;
+    }
+    .status-label {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .iframe-wrap {
+      border-radius: 14px;
+      background: var(--card-soft);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+    iframe {
+      width: 100%;
+      height: 640px;
+      border: none;
+      background: #020617;
+    }
+    footer {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.4);
+    }
+    .footer-link:hover {
+      color: #e5e7eb;
+      border-bottom-style: solid;
+    }
+    @media (max-width: 768px) {
+      .page {
+        padding: 16px 10px 28px;
+      }
+      header {
+        padding: 16px 14px 14px;
+      }
+      .header-meta {
+        align-items: flex-start;
+        text-align: left;
+      }
+      iframe {
+        height: 700px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="badge-row">
+        <span class="badge-dot"></span>
+        <span>Prototype</span>
+        <span class="badge-chip">Truthful tailoring only – no fake experience</span>
+      </div>
+      <div class="title-row">
+        <div>
+          <h1>
+            <span class="brand-dot"></span>
+            <span>Truthful CV Tailor</span>
+          </h1>
+          <p class="subtitle">
+            Paste or upload your CV, drop in a job description, and get role-specific bullets
+            rewritten in JD language – without inventing anything you haven’t actually done.
+          </p>
+        </div>
+        <div class="header-meta">
+          <div class="pill-row">
+            <span class="pill"><strong>Input:</strong> CV + JD</span>
+            <span class="pill"><strong>Output:</strong> Tailored bullets</span>
+          </div>
+          <span class="hint">This is an experimental prototype powered by n8n + OpenAI.</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Tailor your CV bullets</div>
+          <div class="status-label">
+            <span class="status-dot"></span>
+            <span>Live workflow</span>
+          </div>
+        </div>
+        <div class="iframe-wrap">
+          <!-- Replace this URL with your actual n8n Form Production URL -->
+          <iframe
+            src="https://abcthestar.app.n8n.cloud/form/6a657817-01f5-462f-ab05-243ba412fc03"
+            title="Truthful CV Tailor form"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <footer>
+        <span>Tip: Try the same CV with 2–3 different JDs and compare the bullets.</span>
+        <span>Built by you, orchestrated with n8n + OpenAI.</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
